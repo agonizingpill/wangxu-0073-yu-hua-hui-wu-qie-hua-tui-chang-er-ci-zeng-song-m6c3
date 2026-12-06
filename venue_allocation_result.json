@@ -1,0 +1,673 @@
+{
+  "title": "同批余花 · 多馆候选单配花结果",
+  "generated_for_date": "2026-12-06",
+  "lot": {
+    "code": "LOT-SUN",
+    "venue": "Conference Sun Hall（松台 Sun Hall）",
+    "variety": "gerbera",
+    "keeping": "cool",
+    "cleared_at": "2026-12-01T11:00:00+00:00",
+    "assessed_at": "2026-12-01T12:00:00+00:00",
+    "start_hours": 1.0
+  },
+  "weibull_model": {
+    "shape": 3.050797,
+    "scale_hours": 41.30085,
+    "censored_count": 6,
+    "trial_count": 18,
+    "training_digest": "df70630f5b21c9e2eda374f6dd96683c90fd2015e758db9a469f31e1e4b21e9d",
+    "formula": "p = exp(-((c/scale)^shape - (a/scale)^shape))，a=最早视觉确认相对退场小时，c=闭馆终点相对退场小时"
+  },
+  "threshold": 0.75,
+  "bundles": [
+    {
+      "code": "FL-01",
+      "stems": 10,
+      "note": "README 剧本的 10 枝束，12:00 确认外观"
+    },
+    {
+      "code": "FL-02",
+      "stems": 6,
+      "note": "README 剧本的 6 枝束，12:00 确认外观"
+    },
+    {
+      "code": "FL-03",
+      "stems": 8,
+      "note": "同批逐束标记，12:00 确认外观"
+    },
+    {
+      "code": "FL-04",
+      "stems": 9,
+      "note": "同批逐束标记，12:00 确认外观"
+    },
+    {
+      "code": "FL-05",
+      "stems": 7,
+      "note": "同批逐束标记，12:00 确认外观"
+    },
+    {
+      "code": "FL-06",
+      "stems": 11,
+      "note": "同批逐束标记，12:00 确认外观"
+    },
+    {
+      "code": "FL-07",
+      "stems": 5,
+      "note": "同批逐束标记，12:00 确认外观"
+    },
+    {
+      "code": "FL-08",
+      "stems": 12,
+      "note": "同批逐束标记，12:00 确认外观"
+    }
+  ],
+  "forecasts_am": [
+    {
+      "venue": "VEN-SHELTER",
+      "label": "社区前厅 SHELTER-REC",
+      "probability": 0.993348,
+      "bundles": [
+        "FL-01",
+        "FL-02"
+      ]
+    },
+    {
+      "venue": "VEN-READING",
+      "label": "松台阅读廊",
+      "probability": 0.982502,
+      "bundles": [
+        "FL-01",
+        "FL-03"
+      ]
+    },
+    {
+      "venue": "VEN-CLINIC",
+      "label": "松台社区卫生站",
+      "probability": 0.946111,
+      "bundles": [
+        "FL-03",
+        "FL-04"
+      ]
+    },
+    {
+      "venue": "VEN-NIGHTREAD",
+      "label": "松台夜读室",
+      "probability": 0.88073,
+      "bundles": [
+        "FL-02",
+        "FL-05"
+      ]
+    },
+    {
+      "venue": "VEN-SENIOR",
+      "label": "松台长者茶座",
+      "probability": 0.760779,
+      "bundles": [
+        "FL-04",
+        "FL-05",
+        "FL-06"
+      ]
+    },
+    {
+      "venue": "VEN-DUTY",
+      "label": "松台夜班值班室",
+      "probability": 0.736758,
+      "bundles": [
+        "FL-06",
+        "FL-07"
+      ]
+    },
+    {
+      "venue": "VEN-ARTS",
+      "label": "松台艺术工坊",
+      "probability": 0.631835,
+      "bundles": [
+        "FL-07",
+        "FL-08"
+      ]
+    }
+  ],
+  "forecasts_pm": [
+    {
+      "venue": "VEN-PM-LOBBY",
+      "label": "晚班前厅补展台",
+      "probability": 0.977239,
+      "bundles": [
+        "FL-02",
+        "FL-08"
+      ]
+    },
+    {
+      "venue": "VEN-PM-READ",
+      "label": "晚班阅览角",
+      "probability": 0.946111,
+      "bundles": [
+        "FL-03",
+        "FL-05"
+      ]
+    },
+    {
+      "venue": "VEN-PM-KIDS",
+      "label": "松台亲子角",
+      "probability": 0.88073,
+      "bundles": [
+        "FL-05",
+        "FL-07"
+      ]
+    },
+    {
+      "venue": "VEN-PM-TEA",
+      "label": "晚班茶座",
+      "probability": 0.760779,
+      "bundles": [
+        "FL-06",
+        "FL-07"
+      ]
+    },
+    {
+      "venue": "VEN-PM-GATE",
+      "label": "晚班门岗",
+      "probability": 0.736758,
+      "bundles": [
+        "FL-01"
+      ]
+    }
+  ],
+  "am_pool": {
+    "threshold": 0.75,
+    "excluded_venues": [
+      {
+        "venue": "VEN-DUTY",
+        "label": "松台夜班值班室",
+        "probability": 0.736758,
+        "reason": "probability < 0.75"
+      },
+      {
+        "venue": "VEN-ARTS",
+        "label": "松台艺术工坊",
+        "probability": 0.631835,
+        "reason": "probability < 0.75"
+      }
+    ],
+    "eligible_venues": [
+      "VEN-SHELTER",
+      "VEN-READING",
+      "VEN-CLINIC",
+      "VEN-NIGHTREAD",
+      "VEN-SENIOR"
+    ],
+    "recommended": {
+      "allocated_venues": [
+        {
+          "venue": "VEN-CLINIC",
+          "label": "松台社区卫生站",
+          "probability": 0.946111,
+          "bundles": [
+            "FL-03",
+            "FL-04"
+          ]
+        },
+        {
+          "venue": "VEN-SHELTER",
+          "label": "社区前厅 SHELTER-REC",
+          "probability": 0.993348,
+          "bundles": [
+            "FL-01",
+            "FL-02"
+          ]
+        }
+      ],
+      "allocated_count": 2,
+      "min_probability": 0.946111,
+      "reserved_bundles": [
+        "FL-01",
+        "FL-02",
+        "FL-03",
+        "FL-04"
+      ]
+    },
+    "pareto_frontier": [
+      {
+        "count": 2,
+        "min_probability": 0.946111,
+        "venues": [
+          "VEN-SHELTER",
+          "VEN-CLINIC"
+        ]
+      },
+      {
+        "count": 1,
+        "min_probability": 0.993348,
+        "venues": [
+          "VEN-SHELTER"
+        ]
+      }
+    ],
+    "best_alternatives": [
+      [
+        "VEN-SHELTER",
+        "VEN-CLINIC"
+      ]
+    ]
+  },
+  "pm_pool": {
+    "threshold": 0.75,
+    "excluded_venues": [
+      {
+        "venue": "VEN-PM-GATE",
+        "label": "晚班门岗",
+        "probability": 0.736758,
+        "reason": "probability < 0.75"
+      }
+    ],
+    "eligible_venues": [
+      "VEN-PM-LOBBY",
+      "VEN-PM-READ",
+      "VEN-PM-KIDS",
+      "VEN-PM-TEA"
+    ],
+    "recommended": {
+      "allocated_venues": [
+        {
+          "venue": "VEN-PM-LOBBY",
+          "label": "晚班前厅补展台",
+          "probability": 0.977239,
+          "bundles": [
+            "FL-02",
+            "FL-08"
+          ]
+        },
+        {
+          "venue": "VEN-PM-READ",
+          "label": "晚班阅览角",
+          "probability": 0.946111,
+          "bundles": [
+            "FL-03",
+            "FL-05"
+          ]
+        },
+        {
+          "venue": "VEN-PM-TEA",
+          "label": "晚班茶座",
+          "probability": 0.760779,
+          "bundles": [
+            "FL-06",
+            "FL-07"
+          ]
+        }
+      ],
+      "allocated_count": 3,
+      "min_probability": 0.760779,
+      "reserved_bundles": [
+        "FL-02",
+        "FL-03",
+        "FL-05",
+        "FL-06",
+        "FL-07",
+        "FL-08"
+      ]
+    },
+    "pareto_frontier": [
+      {
+        "count": 3,
+        "min_probability": 0.760779,
+        "venues": [
+          "VEN-PM-LOBBY",
+          "VEN-PM-READ",
+          "VEN-PM-TEA"
+        ]
+      },
+      {
+        "count": 2,
+        "min_probability": 0.946111,
+        "venues": [
+          "VEN-PM-LOBBY",
+          "VEN-PM-READ"
+        ]
+      },
+      {
+        "count": 1,
+        "min_probability": 0.977239,
+        "venues": [
+          "VEN-PM-LOBBY"
+        ]
+      }
+    ],
+    "best_alternatives": [
+      [
+        "VEN-PM-LOBBY",
+        "VEN-PM-READ",
+        "VEN-PM-TEA"
+      ]
+    ]
+  },
+  "two_shift_race": {
+    "threshold": 0.75,
+    "shifts": {
+      "am": {
+        "batch_id": "BATCH-AM-20261201",
+        "original_plan": {
+          "threshold": 0.75,
+          "excluded_venues": [
+            {
+              "venue": "VEN-DUTY",
+              "label": "松台夜班值班室",
+              "probability": 0.736758,
+              "reason": "probability < 0.75"
+            },
+            {
+              "venue": "VEN-ARTS",
+              "label": "松台艺术工坊",
+              "probability": 0.631835,
+              "reason": "probability < 0.75"
+            }
+          ],
+          "eligible_venues": [
+            "VEN-SHELTER",
+            "VEN-READING",
+            "VEN-CLINIC",
+            "VEN-NIGHTREAD",
+            "VEN-SENIOR"
+          ],
+          "recommended": {
+            "allocated_venues": [
+              {
+                "venue": "VEN-CLINIC",
+                "label": "松台社区卫生站",
+                "probability": 0.946111,
+                "bundles": [
+                  "FL-03",
+                  "FL-04"
+                ]
+              },
+              {
+                "venue": "VEN-SHELTER",
+                "label": "社区前厅 SHELTER-REC",
+                "probability": 0.993348,
+                "bundles": [
+                  "FL-01",
+                  "FL-02"
+                ]
+              }
+            ],
+            "allocated_count": 2,
+            "min_probability": 0.946111,
+            "reserved_bundles": [
+              "FL-01",
+              "FL-02",
+              "FL-03",
+              "FL-04"
+            ]
+          },
+          "pareto_frontier": [
+            {
+              "count": 2,
+              "min_probability": 0.946111,
+              "venues": [
+                "VEN-SHELTER",
+                "VEN-CLINIC"
+              ]
+            },
+            {
+              "count": 1,
+              "min_probability": 0.993348,
+              "venues": [
+                "VEN-SHELTER"
+              ]
+            }
+          ],
+          "best_alternatives": [
+            [
+              "VEN-SHELTER",
+              "VEN-CLINIC"
+            ]
+          ]
+        },
+        "committed": {
+          "batch_id": "BATCH-AM-20261201",
+          "reallocated": false,
+          "note": "",
+          "allocation": {
+            "allocated_venues": [
+              {
+                "venue": "VEN-CLINIC",
+                "label": "松台社区卫生站",
+                "probability": 0.946111,
+                "bundles": [
+                  "FL-03",
+                  "FL-04"
+                ]
+              },
+              {
+                "venue": "VEN-SHELTER",
+                "label": "社区前厅 SHELTER-REC",
+                "probability": 0.993348,
+                "bundles": [
+                  "FL-01",
+                  "FL-02"
+                ]
+              }
+            ],
+            "allocated_count": 2,
+            "min_probability": 0.946111,
+            "reserved_bundles": [
+              "FL-01",
+              "FL-02",
+              "FL-03",
+              "FL-04"
+            ]
+          }
+        },
+        "first_commit_replayed": false,
+        "retry": {
+          "replayed": true,
+          "granted_venues": [
+            "VEN-SHELTER",
+            "VEN-CLINIC"
+          ],
+          "bundles": [
+            "FL-01",
+            "FL-02",
+            "FL-03",
+            "FL-04"
+          ]
+        }
+      },
+      "pm": {
+        "batch_id": "BATCH-PM-20261201",
+        "original_plan": {
+          "threshold": 0.75,
+          "excluded_venues": [
+            {
+              "venue": "VEN-PM-GATE",
+              "label": "晚班门岗",
+              "probability": 0.736758,
+              "reason": "probability < 0.75"
+            }
+          ],
+          "eligible_venues": [
+            "VEN-PM-LOBBY",
+            "VEN-PM-READ",
+            "VEN-PM-KIDS",
+            "VEN-PM-TEA"
+          ],
+          "recommended": {
+            "allocated_venues": [
+              {
+                "venue": "VEN-PM-LOBBY",
+                "label": "晚班前厅补展台",
+                "probability": 0.977239,
+                "bundles": [
+                  "FL-02",
+                  "FL-08"
+                ]
+              },
+              {
+                "venue": "VEN-PM-READ",
+                "label": "晚班阅览角",
+                "probability": 0.946111,
+                "bundles": [
+                  "FL-03",
+                  "FL-05"
+                ]
+              },
+              {
+                "venue": "VEN-PM-TEA",
+                "label": "晚班茶座",
+                "probability": 0.760779,
+                "bundles": [
+                  "FL-06",
+                  "FL-07"
+                ]
+              }
+            ],
+            "allocated_count": 3,
+            "min_probability": 0.760779,
+            "reserved_bundles": [
+              "FL-02",
+              "FL-03",
+              "FL-05",
+              "FL-06",
+              "FL-07",
+              "FL-08"
+            ]
+          },
+          "pareto_frontier": [
+            {
+              "count": 3,
+              "min_probability": 0.760779,
+              "venues": [
+                "VEN-PM-LOBBY",
+                "VEN-PM-READ",
+                "VEN-PM-TEA"
+              ]
+            },
+            {
+              "count": 2,
+              "min_probability": 0.946111,
+              "venues": [
+                "VEN-PM-LOBBY",
+                "VEN-PM-READ"
+              ]
+            },
+            {
+              "count": 1,
+              "min_probability": 0.977239,
+              "venues": [
+                "VEN-PM-LOBBY"
+              ]
+            }
+          ],
+          "best_alternatives": [
+            [
+              "VEN-PM-LOBBY",
+              "VEN-PM-READ",
+              "VEN-PM-TEA"
+            ]
+          ]
+        },
+        "contested_bundles": [
+          "FL-02",
+          "FL-03"
+        ],
+        "residual_replan": {
+          "threshold": 0.75,
+          "excluded_venues": [],
+          "eligible_venues": [
+            "VEN-PM-KIDS",
+            "VEN-PM-TEA"
+          ],
+          "recommended": {
+            "allocated_venues": [
+              {
+                "venue": "VEN-PM-KIDS",
+                "label": "松台亲子角",
+                "probability": 0.88073,
+                "bundles": [
+                  "FL-05",
+                  "FL-07"
+                ]
+              }
+            ],
+            "allocated_count": 1,
+            "min_probability": 0.88073,
+            "reserved_bundles": [
+              "FL-05",
+              "FL-07"
+            ]
+          },
+          "pareto_frontier": [
+            {
+              "count": 1,
+              "min_probability": 0.88073,
+              "venues": [
+                "VEN-PM-KIDS"
+              ]
+            }
+          ],
+          "best_alternatives": [
+            [
+              "VEN-PM-KIDS"
+            ]
+          ]
+        },
+        "committed": {
+          "batch_id": "BATCH-PM-20261201",
+          "reallocated": true,
+          "note": "晚班原批争束落空，按余花重新配花",
+          "allocation": {
+            "allocated_venues": [
+              {
+                "venue": "VEN-PM-KIDS",
+                "label": "松台亲子角",
+                "probability": 0.88073,
+                "bundles": [
+                  "FL-05",
+                  "FL-07"
+                ]
+              }
+            ],
+            "allocated_count": 1,
+            "min_probability": 0.88073,
+            "reserved_bundles": [
+              "FL-05",
+              "FL-07"
+            ]
+          }
+        },
+        "first_commit_replayed": false,
+        "retry": {
+          "replayed": true,
+          "granted_venues": [
+            "VEN-PM-KIDS"
+          ],
+          "bundles": [
+            "FL-05",
+            "FL-07"
+          ],
+          "same_record_as_first": true
+        }
+      }
+    },
+    "final_claims": {
+      "FL-01": "BATCH-AM-20261201",
+      "FL-02": "BATCH-AM-20261201",
+      "FL-03": "BATCH-AM-20261201",
+      "FL-04": "BATCH-AM-20261201",
+      "FL-05": "BATCH-PM-20261201",
+      "FL-07": "BATCH-PM-20261201"
+    },
+    "claimed_bundles": [
+      "FL-01",
+      "FL-02",
+      "FL-03",
+      "FL-04",
+      "FL-05",
+      "FL-07"
+    ],
+    "unclaimed_bundles": [
+      "FL-06",
+      "FL-08"
+    ]
+  }
+}

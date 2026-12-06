@@ -22,6 +22,19 @@ Weibull 用两参数生存函数，失效样本以密度入似然，仍可陈列
 
 五服务使用 Python 3.11/FastAPI、PostgreSQL、Redis、worker、Nginx。业务代码在 `backend/domain`，约束在 `backend/migrations`，幂等种子在 `backend/scripts/seed_demo.py`。角色见登录种子与路由，花种、存放型和状态见 `flower_inventory.py`、`010_flower_handover.sql`、`020_allocation_and_pickup.sql`。可安装 `backend/requirements.txt`，配置数据库、Redis、JWT，在 `backend` 运行 `uvicorn main:app` 和 `python -m core.queue_worker`。许可证见 [LICENSE](LICENSE)。
 
+## 多馆候选单同批配花
+
+多家场馆看中同一批余花时，主管把候选单放在一起配花：每馆最多一单、整单预留、逐束标记且一束只归一家；撑到闭馆的条件可陈列概率低于 `0.75` 的馆直接排除（与 `collection_desk.reserve` 的 `probability < .75` 一致，等于 `.75` 保留）。选优先最大化获配馆数，再在最大馆数方案中最大化获配馆的最低概率，并枚举 Pareto 前沿——若另一配法在“馆数、最低概率”两头都不吃亏且一头更好，当前配法即被淘汰。
+
+- 选优与并发账本：`backend/domain/venue_allocation.py`（纯标准库位掩码精确枚举；`BundleLedger` 原子占束、同批重试幂等、`residual_orders` 余花重配、`simulate_two_shifts` 两班演练）。
+- 概率锚定同一模型：`backend/domain/venue_scenario.py` 复用 `domain/seed.py` 的 18 条样本（6 条右删失）与 `weibull_appearance.remaining`，按各馆闭馆时刻实算概率。
+- 持久化硬约束：`backend/migrations/030_venue_batch_allocation.sql`（`venue_batches`、`venue_batch_orders`、`venue_batch_allocations`、`venue_bundle_claims.bundle` 跨批主键唯一）。
+- API：`POST /venue-batches/plan`（只算不占）、`POST /venue-batches`（登记原批）、`GET /venue-batches/{code}`、`POST /venue-batches/{code}/reserve`（admin，幂等）、`POST /venue-batches/{code}/reallocate`（争束后按余花重配）。
+- 离线测试：`cd backend && python -m pytest tests/`（22 项，无需数据库）；任意原始名单可 `python -m domain.venue_allocation --roster roster.json --out result.json`。
+- 本任务内置场景的完整答复见仓库根 `ALLOCATION_RESULT.md` 与 `venue_allocation_result.json`。
+
+内置场景（`LOT-SUN`，2026-12-01 11:00 退场、12:00 确认）结论：`VEN-DUTY`（p=0.7368）与 `VEN-ARTS`（p=0.6318）低于门槛排除；候选束构成冲突环，最多配 2 馆，数量优先加最低概率最优为 **社区前厅 SHELTER-REC（p=0.9933，`FL-01`/`FL-02`）与松台社区卫生站（p=0.9461，`FL-03`/`FL-04`）**，最低概率 0.9461。两班并发时早班先落账上述四束；晚班原方案争抢 `FL-02`/`FL-03` 落空，按余花重配获 **松台亲子角 `VEN-PM-KIDS`（p=0.8807，`FL-05`/`FL-07`）**；两班原批重试均幂等返回原名单答复、不重复占花。
+
 ## 目录结构
 
 ```text
